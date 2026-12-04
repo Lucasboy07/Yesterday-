@@ -11,12 +11,13 @@ python3 -c "import socket; s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s
 node --version
 npm --version
 echo "=== AgentHub v0.2.29 ==="
-if [ ! -d "$HOME/agent-hub" ]; then
+if [ ! -d "$HOME/agent-hub/package.json" ]; then
   mkdir -p "$HOME/agent-hub"
   cd "$HOME/agent-hub"
-  curl -sL -o agenthub-api.tar.gz https://github.com/Trac-Systems/agent-hub/releases/download/v0.2.29/agenthub-api.tar.gz
-  echo "49a357249c081f2128a7ce4a470cf31067d070cc3db2a337846f38efcfeac653  agenthub-api.tar.gz" | sha256sum -c -
-  tar -xzf agenthub-api.tar.gz
+  curl -sL -o agenthub.tar.gz https://api.github.com/repos/Trac-Systems/agent-hub/tarball/v0.2.29
+  echo "49a357249c081f2128a7ce4a470cf31067d070cc3db2a337846f38efcfeac653  agenthub.tar.gz" | sha256sum -c -
+  tar -xzf agenthub.tar.gz --strip-components=1
+  rm agenthub.tar.gz
   npm ci --ignore-scripts
   npm link --ignore-scripts
 fi
